@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+  <h2>Weather Application</h2>
+
+  <div class="search-box">
+    <input type="text" id="cityInput" placeholder="Enter city">
+    <button onclick="weatherDetails()">Search</button>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>City</th>
+        <th>Temp</th>
+        <th>Condition</th>
+        <th>Humidity</th>
+        <th>Wind</th>
+      </tr>
+    </thead>
+    <tbody id="result"></tbody>
+  </table>
+</div>
+ 
+</body>
+  <script>
+    async function weatherDetails() {
+
+      const city = document.getElementById("cityInput").value
+      const result = document.getElementById("result")
+
+      const response = await fetch("https://api.openweathermap.org/data/2.5/weather?q=kakkanad&appid=8ac5c4d57ba6a4b3dfcf622700447b1e&units=metric")
+        
+
+      const data = await response.json()
+
+      result.innerHTML = `
+        <tr>
+          <th>${data.name}</th>
+          <th>${data.main.temp}</th>
+          <th>${data.weather[0].description}</th>
+          <th>${data.main.humidity}</th>
+          <th>${data.wind.speed}</th>
+        </tr>
+      `
+    }
+  </script>
+
+
+
+ 
+
+
+</html>
